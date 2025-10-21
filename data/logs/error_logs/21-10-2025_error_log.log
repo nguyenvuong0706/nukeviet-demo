@@ -1,0 +1,6 @@
+[Tue, 21 Oct 2025 11:05:25 +0700] [localhost] [::1] [User Notice(1024): SQLSTATE[HY000] [2002] No connection could be made because the target machine actively refused it] [FILE: /vendor/vinades/nukeviet/Core/Database.php] [LINE: 94]
+[Tue, 21 Oct 2025 11:05:25 +0700] [localhost] [::1] [User Error(256): Sorry! Could not connect to data server] [FILE: /includes/mainfile.php] [LINE: 281]
+[Tue, 21 Oct 2025 11:05:43 +0700] [localhost] [::1] [Warning(2): Undefined array key "step0"] [FILE: /includes/core/user_functions.php] [LINE: 639]
+[Tue, 21 Oct 2025 11:05:43 +0700] [localhost] [::1] [Warning(2): Undefined array key "step0"] [FILE: /includes/core/user_functions.php] [LINE: 289]
+[Tue, 21 Oct 2025 11:05:43 +0700] [localhost] [::1] [Warning(2): Undefined array key "step0"] [FILE: /includes/core/user_functions.php] [LINE: 78]
+[Tue, 21 Oct 2025 11:16:02 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/step1.php] [LINE: 73]

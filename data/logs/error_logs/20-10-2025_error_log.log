@@ -1,0 +1,48 @@
+[Mon, 20 Oct 2025 15:48:06 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 19]
+[Mon, 20 Oct 2025 15:48:31 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/step1.php] [LINE: 19]
+[Mon, 20 Oct 2025 16:04:41 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/step2.php] [LINE: 19]
+[Mon, 20 Oct 2025 17:18:06 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/step1.php] [LINE: 32]
+[Mon, 20 Oct 2025 17:21:16 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/step1.php] [LINE: 41]
+[Mon, 20 Oct 2025 17:38:43 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/step1.php] [LINE: 59]
+[Mon, 20 Oct 2025 17:55:55 +0700] [localhost] [::1] [Error(1): Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'datlich.nv4_province' doesn't exist in C:\xampp\htdocs\nukeviet\vendor\vinades\nukeviet\Core\Database.php:544
+Stack trace:
+#0 C:\xampp\htdocs\nukeviet\vendor\vinades\nukeviet\Core\Database.php(544): PDO->query('SELECT title FR...', NULL)
+#1 C:\xampp\htdocs\nukeviet\modules\smartscheduler\funcs\step2.php(23): NukeViet\Core\Database->query('SELECT title FR...')
+#2 C:\xampp\htdocs\nukeviet\index.php(369): require('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown] [FILE: /vendor/vinades/nukeviet/Core/Database.php] [LINE: 544]
+[Mon, 20 Oct 2025 18:02:03 +0700] [localhost] [::1] [Error(1): Uncaught ArgumentCountError: defined() expects exactly 1 argument, 2 given in C:\xampp\htdocs\nukeviet\modules\smartscheduler\funcs\main.php:12
+Stack trace:
+#0 C:\xampp\htdocs\nukeviet\modules\smartscheduler\funcs\main.php(12): defined('NV_IS_MOD_SMART...', true)
+#1 C:\xampp\htdocs\nukeviet\index.php(369): require('C:\\xampp\\htdocs...')
+#2 {main}
+  thrown] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 12]
+[Tue, 21 Oct 2025 00:11:01 +0700] [localhost] [::1] [Warning(2): file_get_contents(C:/xampp/htdocs/nukeviet/themes/demo_datlich/modules/smartscheduler\step2.tpl): Failed to open stream: No such file or directory] [FILE: /includes/xtemplate.class.php] [LINE: 1333]
+[Tue, 21 Oct 2025 00:25:31 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/step3.php] [LINE: 19]
+[Tue, 21 Oct 2025 00:36:58 +0700] [localhost] [::1] [Error(1): Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'datlich.nv4_vi_smartscheduler_staff' doesn't exist in C:\xampp\htdocs\nukeviet\vendor\vinades\nukeviet\Core\Database.php:580
+Stack trace:
+#0 C:\xampp\htdocs\nukeviet\vendor\vinades\nukeviet\Core\Database.php(580): PDO->prepare('SELECT id, name...', Array)
+#1 C:\xampp\htdocs\nukeviet\modules\smartscheduler\funcs\step3.php(33): NukeViet\Core\Database->prepare('SELECT id, name...')
+#2 C:\xampp\htdocs\nukeviet\index.php(369): require('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown] [FILE: /vendor/vinades/nukeviet/Core/Database.php] [LINE: 580]
+[Tue, 21 Oct 2025 00:40:46 +0700] [localhost] [::1] [User Warning(512): Lỗi SQL: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'datlich.nv4_vi_smartscheduler_staff' doesn't exist] [FILE: /modules/smartscheduler/funcs/step3.php] [LINE: 58]
+[Tue, 21 Oct 2025 01:21:19 +0700] [localhost] [::1] [Warning(2): Undefined array key "is_active"] [FILE: /modules/smartscheduler/funcs/step3.php] [LINE: 43]
+[Tue, 21 Oct 2025 02:27:25 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/step1.php] [LINE: 66]
+[Tue, 21 Oct 2025 03:00:30 +0700] [localhost] [::1] [Warning(2): Undefined variable $selected_date] [FILE: /modules/smartscheduler/funcs/step3.php] [LINE: 64]
+[Tue, 21 Oct 2025 03:25:50 +0700] [localhost] [::1] [Notice(8): session_start(): Ignoring session_start() because a session is already active] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 16]
+[Tue, 21 Oct 2025 03:25:50 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 39]
+[Tue, 21 Oct 2025 03:31:36 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 41]
+[Tue, 21 Oct 2025 03:36:26 +0700] [localhost] [::1] [Notice(8): session_start(): Ignoring session_start() because a session is already active] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 7]
+[Tue, 21 Oct 2025 03:36:26 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 12]
+[Tue, 21 Oct 2025 03:36:26 +0700] [localhost] [::1] [Warning(2): Undefined array key "done"] [FILE: /includes/core/user_functions.php] [LINE: 639]
+[Tue, 21 Oct 2025 03:36:26 +0700] [localhost] [::1] [Warning(2): Undefined array key "done"] [FILE: /includes/core/user_functions.php] [LINE: 289]
+[Tue, 21 Oct 2025 03:36:26 +0700] [localhost] [::1] [Warning(2): Undefined array key "done"] [FILE: /includes/core/user_functions.php] [LINE: 78]
+[Tue, 21 Oct 2025 03:46:27 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 15]
+[Tue, 21 Oct 2025 04:02:09 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/step1.php] [LINE: 71]
+[Tue, 21 Oct 2025 04:07:21 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/step1.php] [LINE: 73]
+[Tue, 21 Oct 2025 04:12:06 +0700] [localhost] [::1] [Error(1): Uncaught Exception: Thiếu thông tin tên hoặc ngày đặt. Vui lòng quay lại bước đầu. in C:\xampp\htdocs\nukeviet\modules\smartscheduler\funcs\step3.php:7
+Stack trace:
+#0 C:\xampp\htdocs\nukeviet\index.php(369): require()
+#1 {main}
+  thrown] [FILE: /modules/smartscheduler/funcs/step3.php] [LINE: 7]
