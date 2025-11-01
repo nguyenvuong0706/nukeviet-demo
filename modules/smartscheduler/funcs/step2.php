@@ -7,46 +7,58 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-if (empty($_SESSION['smartscheduler_temp']['branch_id'])) {
+global $db, $module_name, $module_info, $module_file, $lang_module, $nv_Request;
+
+// Kiểm tra đã chọn salon chưa
+if (empty($_SESSION['appointment']['branch_id'])) {
     header("Location: " . NV_BASE_SITEURL . "index.php?" . NV_NAME_VARIABLE . "=" . $module_name . "&op=step1");
     exit();
 }
 
-// Lấy danh sách dịch vụ
-$sql = "SELECT id, name, price, duration_min FROM " . NV_PREFIXLANG . "_" . $module_data . "_services WHERE status=1 ORDER BY weight ASC";
+// ========================
+// 🔹 Lấy danh sách dịch vụ
+// ========================
+$sql = "SELECT id, name, price, duration_min FROM " . NV_PREFIXLANG . "_smartscheduler_services 
+        WHERE status=1 ORDER BY weight ASC";
 $services = $db->query($sql)->fetchAll(PDO::FETCH_ASSOC);
 
+// ========================
+// 🔹 Xử lý khi submit
+// ========================
 if ($nv_Request->isset_request('submit_step2', 'post')) {
     $service_id = $nv_Request->get_int('service_id', 'post', 0);
+
     if ($service_id > 0) {
-        $_SESSION['smartscheduler_temp']['service_id'] = $service_id;
-        header("Location: " . NV_BASE_SITEURL . "index.php?" . NV_NAME_VARIABLE . "=" . $module_name . "&op=step3");
+        // Lưu tạm service_id
+        $_SESSION['smartscheduler_temp'] = [
+            'service_id' => $service_id
+        ];
+
+        // Quay lại trang main
+        header("Location: " . NV_BASE_SITEURL . "index.php?" . NV_NAME_VARIABLE . "=" . $module_name . "&op=main");
         exit();
     }
 }
 
+// ========================
+// 🔹 Khởi tạo template
+// ========================
 $xtpl = new XTemplate('step2.tpl', NV_ROOTDIR . '/themes/' . $module_info['template'] . '/modules/' . $module_file);
 $xtpl->assign('LANG', $lang_module);
 $xtpl->assign('NV_BASE_SITEURL', NV_BASE_SITEURL);
 $xtpl->assign('MODULE_NAME', $module_name);
-$xtpl->assign('MODULE_THEME', $module_info['module_theme']);
 $xtpl->assign('MODULE_FILE', $module_file);
+$xtpl->assign('NV_NAME_VARIABLE', NV_NAME_VARIABLE);
 
-// ✅ Gán lại dữ liệu fullname và date ra form (nếu có)
-if (isset($_SESSION['smartscheduler_temp']['full_name'])) {
-    $xtpl->assign('FULL_NAME', $_SESSION['smartscheduler_temp']['full_name']);
-}
-if (isset($_SESSION['smartscheduler_temp']['date'])) {
-    $xtpl->assign('DATE', $_SESSION['smartscheduler_temp']['date']);
-}
-
+// ========================
+// 🔹 Đổ danh sách dịch vụ
+// ========================
 if (!empty($services)) {
     foreach ($services as $svc) {
-        $svc['PRICE_FORMAT'] = number_format($svc['price'], 0, ',', '.') . ' ₫';
         $xtpl->assign('SERVICE', [
             'ID' => $svc['id'],
             'NAME' => $svc['name'],
-            'PRICE' => $svc['PRICE_FORMAT'],
+            'PRICE' => number_format($svc['price'], 0, ',', '.') . ' ₫',
             'DURATION' => $svc['duration_min']
         ]);
         $xtpl->parse('main.service');

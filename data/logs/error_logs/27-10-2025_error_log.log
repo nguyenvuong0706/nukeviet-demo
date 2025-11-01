@@ -1,0 +1,22 @@
+[Mon, 27 Oct 2025 17:35:34 +0700] [localhost] [::1] [Warning(2): Undefined array key "step0"] [FILE: /includes/core/user_functions.php] [LINE: 639]
+[Mon, 27 Oct 2025 17:35:34 +0700] [localhost] [::1] [Warning(2): Undefined array key "step0"] [FILE: /includes/core/user_functions.php] [LINE: 289]
+[Mon, 27 Oct 2025 17:35:34 +0700] [localhost] [::1] [Warning(2): Undefined array key "step0"] [FILE: /includes/core/user_functions.php] [LINE: 78]
+[Mon, 27 Oct 2025 17:43:19 +0700] [localhost] [::1] [Warning(2): Undefined array key "step0"] [FILE: /includes/core/user_functions.php] [LINE: 131]
+[Mon, 27 Oct 2025 17:43:24 +0700] [localhost] [::1] [Warning(2): Undefined array key "step0"] [FILE: /includes/core/user_functions.php] [LINE: 760]
+[Mon, 27 Oct 2025 20:06:06 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/step1.php] [LINE: 73]
+[Mon, 27 Oct 2025 20:23:49 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/smartscheduler/funcs/step1.php] [LINE: 75]
+[Mon, 27 Oct 2025 20:59:34 +0700] [localhost] [::1] [Error(1): Uncaught PDOException: SQLSTATE[42S02]: Base table or view not found: 1146 Table 'datlich.nv4_vi_smartscheduler_branches' doesn't exist in C:\xampp\htdocs\nukeviet\vendor\vinades\nukeviet\Core\Database.php:544
+Stack trace:
+#0 C:\xampp\htdocs\nukeviet\vendor\vinades\nukeviet\Core\Database.php(544): PDO->query('SELECT b.name A...', NULL)
+#1 C:\xampp\htdocs\nukeviet\modules\smartscheduler\funcs\main.php(32): NukeViet\Core\Database->query('SELECT b.name A...')
+#2 C:\xampp\htdocs\nukeviet\index.php(369): require('C:\\xampp\\htdocs...')
+#3 {main}
+  thrown] [FILE: /vendor/vinades/nukeviet/Core/Database.php] [LINE: 544]
+[Mon, 27 Oct 2025 21:27:17 +0700] [localhost] [::1] [Warning(2): Undefined array key "branch_name"] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 39]
+[Mon, 27 Oct 2025 21:27:17 +0700] [localhost] [::1] [Warning(2): Undefined array key "province_name"] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 40]
+[Mon, 27 Oct 2025 21:51:21 +0700] [localhost] [::1] [Warning(2): Undefined array key "branch_name"] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 30]
+[Mon, 27 Oct 2025 21:51:21 +0700] [localhost] [::1] [Warning(2): Undefined array key "province_name"] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 31]
+[Mon, 27 Oct 2025 21:51:21 +0700] [localhost] [::1] [Warning(2): Undefined array key "service_duration"] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 41]
+[Mon, 27 Oct 2025 21:58:19 +0700] [localhost] [::1] [Warning(2): Undefined variable $NV_NAME_VARIABLE] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 73]
+[Mon, 27 Oct 2025 22:50:14 +0700] [localhost] [::1] [Warning(2): Undefined variable $NV_NAME_VARIABLE] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 68]
+[Tue, 28 Oct 2025 00:47:45 +0700] [localhost] [::1] [Warning(2): Undefined variable $NV_NAME_VARIABLE] [FILE: /modules/smartscheduler/funcs/main.php] [LINE: 85]

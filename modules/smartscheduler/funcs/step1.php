@@ -7,12 +7,9 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// 🔹 Khi vào step1 → reset mọi dữ liệu tạm
-unset($_SESSION['smartscheduler_temp']);
-
 $page_title = "Đặt lịch - Bước 1";
 
-// Xử lý AJAX lấy chi nhánh theo tỉnh
+// 🔹 AJAX: Lấy chi nhánh theo tỉnh
 if ($nv_Request->isset_request('get_branch', 'post')) {
     $id_province = $nv_Request->get_int('id_province', 'post', 0);
     $data = [];
@@ -33,7 +30,7 @@ if ($nv_Request->isset_request('get_branch', 'post')) {
     exit();
 }
 
-// ✅ Lưu tên và ngày tháng năm khi submit
+// ✅ Lưu tên & ngày tạm thời
 if ($nv_Request->isset_request('save_info', 'post')) {
     $full_name = trim($nv_Request->get_title('full_name', 'post', ''));
     $date      = trim($nv_Request->get_title('date', 'post', ''));
@@ -44,17 +41,22 @@ if ($nv_Request->isset_request('save_info', 'post')) {
     }
 }
 
-// Khi submit form chọn chi nhánh
+// ✅ Khi bấm "Tiếp theo" → quay về main.tpl
 if ($nv_Request->isset_request('submit_step1', 'post')) {
-    $branch_id = $nv_Request->get_int('branch_id', 'post', 0);
-    if ($branch_id > 0) {
-        $_SESSION['smartscheduler_temp']['branch_id'] = $branch_id;
-        header("Location: " . NV_BASE_SITEURL . "index.php?" . NV_NAME_VARIABLE . "=" . $module_name . "&op=step2");
+    $province_id = $nv_Request->get_int('province', 'post', 0);
+    $branch_id   = $nv_Request->get_int('branch_id', 'post', 0);
+
+    if ($province_id > 0 && $branch_id > 0) {
+        $_SESSION['smartscheduler_temp']['province_id'] = $province_id;
+        $_SESSION['smartscheduler_temp']['branch_id']   = $branch_id;
+
+        // 🔹 Quay về trang main
+        header("Location: " . NV_BASE_SITEURL . "index.php?" . NV_NAME_VARIABLE . "=" . $module_name . "&op=main");
         exit();
     }
 }
 
-// Lấy danh sách tỉnh/thành
+// 🔹 Lấy danh sách tỉnh/thành
 $sql = "SELECT id, title 
         FROM " . NV_PREFIXLANG . "_smartscheduler_province 
         WHERE status = 1 
@@ -76,11 +78,11 @@ $xtpl->assign('MODULE_THEME', $module_info['module_theme']);
 $xtpl->assign('MODULE_NAME', $module_name);
 $xtpl->assign('OP', $op);
 
-// ✅ Gán lại dữ liệu fullname và date ra form
-if (isset($_SESSION['smartscheduler_temp']['full_name'])) {
+// ✅ Gán lại dữ liệu fullname và date ra form (nếu có)
+if (!empty($_SESSION['smartscheduler_temp']['full_name'])) {
     $xtpl->assign('FULL_NAME', $_SESSION['smartscheduler_temp']['full_name']);
 }
-if (isset($_SESSION['smartscheduler_temp']['date'])) {
+if (!empty($_SESSION['smartscheduler_temp']['date'])) {
     $xtpl->assign('DATE', $_SESSION['smartscheduler_temp']['date']);
 }
 
