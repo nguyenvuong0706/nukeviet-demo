@@ -1,0 +1,98 @@
+[Mon, 03 Nov 2025 12:03:07 +0700] [localhost] [::1] [Warning(2): imagecreatefrompng(): gd-png: libpng warning: iCCP: known incorrect sRGB profile] [FILE: /vendor/vinades/nukeviet/Files/Image.php] [LINE: 205]
+[Mon, 03 Nov 2025 12:04:39 +0700] [localhost] [::1] [Warning(2): exif_read_data(banner.png): File not supported] [FILE: /vendor/vinades/nukeviet/Files/Upload.php] [LINE: 1076]
+[Mon, 03 Nov 2025 12:45:29 +0700] [localhost] [::1] [User Notice(1024): SQLSTATE[23000]: Integrity constraint violation: 1062 Duplicate entry 'nv4c_b1Sp_u_lang-api.nukeviet.vn-/' for key 'cookiename'] [FILE: /admin/extensions/functions.php] [LINE: 198]
+[Mon, 03 Nov 2025 12:45:39 +0700] [localhost] [::1] [User Notice(1024): PDOException Object
+(
+    [message:protected] => SQLSTATE[42S22]: Column not found: 1054 Unknown column 'customer_id' in 'field list'
+    [string:Exception:private] => 
+    [code:protected] => 42S22
+    [file:protected] => C:\xampp\htdocs\nukeviet\vendor\vinades\nukeviet\Core\Database.php
+    [line:protected] => 544
+    [trace:Exception:private] => Array
+        (
+            [0] => Array
+                (
+                    [file] => C:\xampp\htdocs\nukeviet\vendor\vinades\nukeviet\Core\Database.php
+                    [line] => 544
+                    [function] => query
+                    [class] => PDO
+                    [type] => ->
+                    [args] => Array
+                        (
+                            [0] => INSERT INTO nv4_vi_datlichkham_appointments
+(customer_id, clinic_id, service_id, doctor_id, date, time, end_time, status, note, date_time) VALUES
+(1,1,1,1,'2025-10-05','10:00:00','10:30:00',0,'General check-up for Milo',UNIX_TIMESTAMP('2025-10-05 10:00:00')),
+(2,1,2,2,'2025-10-05','11:00:00','11:20:00',1,'Vaccination completed',UNIX_TIMESTAMP('2025-10-05 11:00:00')),
+(3,3,3,4,'2025-10-06','10:00:00','10:45:00',0,'Dental cleaning for Bobby',UNIX_TIMESTAMP('2025-10-06 10:00:00')),
+(4,4,1,5,'2025-10-07','09:00:00','09:30:00',0,'General check-up for Kitty',UNIX_TIMESTAMP('2025-10-07 09:00:00'))
+                            [1] => 
+                        )
+
+                )
+
+            [1] => Array
+                (
+                    [file] => C:\xampp\htdocs\nukeviet\admin\modules\functions.php
+                    [line] => 192
+                    [function] => query
+                    [class] => NukeViet\Core\Database
+                    [type] => ->
+                    [args] => Array
+                        (
+                            [0] => INSERT INTO nv4_vi_datlichkham_appointments
+(customer_id, clinic_id, service_id, doctor_id, date, time, end_time, status, note, date_time) VALUES
+(1,1,1,1,'2025-10-05','10:00:00','10:30:00',0,'General check-up for Milo',UNIX_TIMESTAMP('2025-10-05 10:00:00')),
+(2,1,2,2,'2025-10-05','11:00:00','11:20:00',1,'Vaccination completed',UNIX_TIMESTAMP('2025-10-05 11:00:00')),
+(3,3,3,4,'2025-10-06','10:00:00','10:45:00',0,'Dental cleaning for Bobby',UNIX_TIMESTAMP('2025-10-06 10:00:00')),
+(4,4,1,5,'2025-10-07','09:00:00','09:30:00',0,'General check-up for Kitty',UNIX_TIMESTAMP('2025-10-07 09:00:00'))
+                        )
+
+                )
+
+            [2] => Array
+                (
+                    [file] => C:\xampp\htdocs\nukeviet\admin\modules\setup.php
+                    [line] => 79
+                    [function] => nv_setup_data_module
+                    [args] => Array
+                        (
+                            [0] => vi
+                            [1] => datlichkham
+                            [2] => 0
+                        )
+
+                )
+
+            [3] => Array
+                (
+                    [file] => C:\xampp\htdocs\nukeviet\admin\index.php
+                    [line] => 182
+                    [args] => Array
+                        (
+                            [0] => C:\xampp\htdocs\nukeviet\admin\modules\setup.php
+                        )
+
+                    [function] => require
+                )
+
+        )
+
+    [previous:Exception:private] => 
+    [errorInfo] => Array
+        (
+            [0] => 42S22
+            [1] => 1054
+            [2] => Unknown column 'customer_id' in 'field list'
+        )
+
+)
+] [FILE: /admin/modules/functions.php] [LINE: 194]
+[Mon, 03 Nov 2025 12:46:29 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/datlichkham/funcs/step1.php] [LINE: 76]
+[Mon, 03 Nov 2025 13:06:16 +0700] [localhost] [::1] [Warning(2): Undefined array key "main"] [FILE: /index.php] [LINE: 353]
+[Mon, 03 Nov 2025 13:06:16 +0700] [localhost] [::1] [Warning(2): require(C:/xampp/htdocs/nukeviet/modules/datlichkham/funcs/.php): Failed to open stream: No such file or directory] [FILE: /index.php] [LINE: 369]
+[Mon, 03 Nov 2025 13:06:16 +0700] [localhost] [::1] [Error(1): Uncaught Error: Failed opening required 'C:/xampp/htdocs/nukeviet/modules/datlichkham/funcs/.php' (include_path='C:\xampp\php\PEAR') in C:\xampp\htdocs\nukeviet\index.php:369
+Stack trace:
+#0 {main}
+  thrown] [FILE: /index.php] [LINE: 369]
+[Mon, 03 Nov 2025 13:41:34 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/datlichkham/funcs/step2.php] [LINE: 116]
+[Mon, 03 Nov 2025 13:41:35 +0700] [localhost] [::1] [Warning(2): Undefined variable $configMods] [FILE: /modules/datlichkham/funcs/step3.php] [LINE: 121]
